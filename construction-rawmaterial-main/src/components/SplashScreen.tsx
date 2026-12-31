@@ -411,9 +411,18 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onComplete }) => {
   return (
     <AnimatePresence>
       <motion.div
-        initial={{ y: 0, opacity: 1 }}
-        animate={exiting ? { y: '-100%', opacity: 0.96 } : { y: 0, opacity: 1 }}
-        transition={{ duration: 0.65, ease: [0.76, 0, 0.24, 1] }}
+        initial={{ opacity: 1, scale: 1, clipPath: 'inset(0% 0% 0% 0%)' }}
+        animate={
+          exiting
+            ? {
+                opacity: 0,
+                scale: 1.04,
+                clipPath: 'inset(0% 0% 100% 0%)',
+                filter: 'blur(6px)',
+              }
+            : { opacity: 1, scale: 1, clipPath: 'inset(0% 0% 0% 0%)', filter: 'blur(0px)' }
+        }
+        transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
         className="fixed inset-0 z-[100] bg-[#050C1B] text-white flex flex-col items-center justify-center overflow-hidden select-none"
       >
         {/* Blueprint Grid */}

@@ -53,6 +53,47 @@ const ScrollProgressBar: React.FC = () => {
   );
 };
 
+interface ClickRipple {
+  id: number;
+  x: number;
+  y: number;
+}
+
+const TrowelClickRipple: React.FC = () => {
+  const [ripples, setRipples] = useState<ClickRipple[]>([]);
+
+  useEffect(() => {
+    const onPointerDown = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return;
+      const id = Date.now() + Math.random();
+      setRipples((prev) => [...prev.slice(-4), { id, x: e.clientX, y: e.clientY }]);
+      window.setTimeout(() => {
+        setRipples((prev) => prev.filter((r) => r.id !== id));
+      }, 500);
+    };
+    window.addEventListener('pointerdown', onPointerDown);
+    return () => window.removeEventListener('pointerdown', onPointerDown);
+  }, []);
+
+  return (
+    <div className="fixed inset-0 pointer-events-none z-[90] overflow-hidden">
+      <AnimatePresence>
+        {ripples.map((r) => (
+          <motion.span
+            key={r.id}
+            initial={{ scale: 0.2, opacity: 0.85 }}
+            animate={{ scale: 1.8, opacity: 0 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            style={{ left: r.x - 14, top: r.y - 14 }}
+            className="absolute w-7 h-7 rounded-full border-2 border-brand-yellow/80"
+          />
+        ))}
+      </AnimatePresence>
+    </div>
+  );
+};
+
 const AnimatedRoutes: React.FC = () => {
   const location = useLocation();
 
@@ -60,10 +101,10 @@ const AnimatedRoutes: React.FC = () => {
     <AnimatePresence mode="wait">
       <motion.div
         key={location.pathname}
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: -8 }}
-        transition={{ duration: 0.28, ease: 'easeOut' }}
+        initial={{ opacity: 0, y: 18, scale: 0.992, filter: 'blur(4px)' }}
+        animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
+        exit={{ opacity: 0, y: -12, scale: 0.995, filter: 'blur(3px)' }}
+        transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
       >
         <Routes location={location}>
           <Route path="/" element={<HomePage />} />
@@ -97,6 +138,7 @@ export function App() {
       <BrowserRouter>
         <ScrollToTop />
         <ScrollProgressBar />
+        <TrowelClickRipple />
         {showSplash && <SplashScreen onComplete={() => setShowSplash(false)} />}
         <div className="min-h-screen flex flex-col bg-[#FAF8F5]">
           <Navbar onReplaySplash={() => setShowSplash(true)} />

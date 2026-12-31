@@ -9,6 +9,34 @@
     background-color: #060D1C;
   }
 
+  /* Custom Cement Trowel PNG Cursor (hotspot at blade tip 28,5) */
+  @media (pointer: fine) {
+    html,
+    body,
+    * {
+      cursor: url('/images/trowel-cursor.png') 28 5, auto;
+    }
+
+    a,
+    button,
+    [role='button'],
+    select,
+    input[type='range'],
+    input[type='submit'],
+    label[for] {
+      cursor: url('/images/trowel-cursor.png') 28 5, pointer;
+    }
+
+    input[type='text'],
+    input[type='email'],
+    input[type='number'],
+    input[type='tel'],
+    input[type='password'],
+    textarea {
+      cursor: text;
+    }
+  }
+
   h1, h2, h3, h4, h5, h6 {
     font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
   }
