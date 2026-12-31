@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
+    background-color: #060D1C;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  .bg-grid-pattern {
+    background-image:
+      linear-gradient(to right, rgba(254, 191, 3, 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(254, 191, 3, 0.08) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .bg-blueprint-light {
+    background-image: radial-gradient(rgba(11, 45, 134, 0.12) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  .bg-architectural-paper {
+    background-color: #FAF8F5;
+    background-image:
+      linear-gradient(to right, rgba(11, 45, 134, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(11, 45, 134, 0.04) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+
+  @keyframes marquee {
+    0% {
+      transform: translateX(0%);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  .animate-marquee {
+    display: flex;
+    width: max-content;
+    animation: marquee 28s linear infinite;
+  }
+
+  .animate-marquee:hover {
+    animation-play-state: paused;
+  }
+
+  @keyframes shimmer-sweep {
+    0% {
+      transform: translateX(-120%) skewX(-20deg);
+    }
+    100% {
+      transform: translateX(220%) skewX(-20deg);
+    }
+  }
+
+  .btn-shine {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-shine::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 45%;
+    height: 100%;
+    background: linear-gradient(
+      to right,
+      transparent,
+      rgba(255, 255, 255, 0.28),
+      transparent
+    );
+    transform: translateX(-120%) skewX(-20deg);
+  }
+
+  .btn-shine:hover::after {
+    animation: shimmer-sweep 0.75s ease-out;
+  }
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #071126;
+}
+::-webkit-scrollbar-thumb {
+  background: #FEBF03;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #E5AB00;
+}
